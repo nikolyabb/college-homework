@@ -1,9 +1,9 @@
 <?php
-$path = parse_url($_SERVER['REQUEST_URI'])['path'];
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';
 switch (rtrim($path, '/')):
     case '':
     case '/index.php':
-        header('Location: /catalog');
+        redirect('/catalog');
         break;
     case '/catalog':
         require_once 'catalog.php';
@@ -13,13 +13,13 @@ switch (rtrim($path, '/')):
         break;
     case '/admin':
         require_once 'admin.php';
-        break;    
+        break;
     case '/admin/add_item_to_catalog':
         require_once 'add_item_to_catalog.php';
         break;
     case '/admin/save_item_to_catalog':
         require_once 'save_item_to_catalog.php';
-        break;    
+        break;
     case '/add_item_to_basket':
         require_once 'add_item_to_basket.php';
         break;
@@ -31,7 +31,7 @@ switch (rtrim($path, '/')):
         break;
     case '/save_order':
         require_once 'save_order.php';
-        break;   
+        break;
     case '/admin/orders':
         require_once 'orders.php';
         break;
@@ -43,6 +43,12 @@ switch (rtrim($path, '/')):
         break;
     case '/admin/logout':
         require_once 'logout.php';
+        break;
+    case '/enter':
+        require_once 'enter.php';
+        break;
+    case '/login':
+        require_once 'login.php';
         break;
     default:
         require_once '404.php';

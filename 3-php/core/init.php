@@ -1,4 +1,7 @@
 <?php
+ob_start();
+session_start();
+
 const CORE_DIR = 'core/';
 const APP_DIR = 'app/';
 const ADMIN_DIR = APP_DIR . 'admin/';
@@ -33,9 +36,31 @@ set_exception_handler('exception_handler');
     /////////////////////////////////////////////////////////////
     /////////////////////////////////////////////////////////////
 */
+/*
+    Настройки подключения к БД.
+    Для удалённой MariaDB (192.168.200.128) укажите
+    HOST = '192.168.200.128', USER = 'ds_admin' и пароль.
+    Пароль не храните в git.
+*/
 const DB = [
     'HOST' => 'localhost',
     'USER' => 'root',
     'PASS' => '',
     'NAME' => 'eshop',
 ];
+
+Eshop::init(DB);
+Basket::init();
+
+function redirect(string $url): void{
+    if (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+    header('Location: ' . $url);
+    exit;
+}
+
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';
+if (str_starts_with($path, '/admin') && !Eshop::isAdmin()) {
+    redirect('/enter');
+}

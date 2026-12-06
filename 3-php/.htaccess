@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /
+
+# Не переписывать сам фронт-контроллер и реальные CSS-файлы
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^css/ - [L]
+
+# Все остальные запросы — через index.php
+RewriteRule ^ index.php [L]

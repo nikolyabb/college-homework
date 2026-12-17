@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML5 API — практическая работа</title>
+  <meta name="description" content="Практическая работа: History API, Canvas и requestAnimationFrame, Web Workers.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="favicon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark">HTML5</span>
+        <div>
+          <h1>Практическая работа по разделу 6</h1>
+          <p>История браузера · Canvas и анимация · Web Workers</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Разделы работы">
+        <a href="#history" data-route="history">История</a>
+        <a href="#canvas" data-route="canvas">Графика</a>
+        <a href="#worker" data-route="worker">Web Workers</a>
+      </nav>
+
+      <div class="history-controls" role="group" aria-label="Навигация по истории браузера">
+        <button type="button" class="btn btn-ghost" id="historyBack">← Назад</button>
+        <button type="button" class="btn btn-ghost" id="historyForward">Вперёд →</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="view" id="view-history" data-view="history" aria-labelledby="historyTitle">
+      <div class="panel">
+        <h2 id="historyTitle">История браузера</h2>
+        <p>
+          Разделы приложения переключаются без перезагрузки страницы: каждая навигация добавляет запись
+          через <code>history.pushState()</code>, а переходы по кнопкам браузера обрабатываются событием
+          <code>popstate</code>. Выбранный раздел сохраняется в адресе и в объекте <code>history.state</code>.
+        </p>
+
+        <div class="history-grid">
+          <div class="stat">
+            <span class="stat-label">Записей в истории браузера</span>
+            <strong id="histLength">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Текущий адрес</span>
+            <strong id="histHash">—</strong>
+          </div>
+        </div>
+
+        <h3>История переходов приложения</h3>
+        <ol class="trail" id="historyTrail" aria-label="История переходов приложения"></ol>
+        <p class="muted trail-hint">
+          Нажмите на запись, чтобы перейти к ней. Бледные записи находятся впереди по истории.
+        </p>
+
+        <h3>Текущее состояние <code>history.state</code></h3>
+        <pre class="state-box" id="histState">null</pre>
+
+        <p class="muted">
+          Кнопки «Назад» и «Вперёд» в шапке вызывают <code>history.back()</code> и
+          <code>history.forward()</code>. Кнопки самого браузера работают так же — приложение слушает
+          <code>popstate</code> и восстанавливает нужный раздел из <code>event.state</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-canvas" data-view="canvas" aria-labelledby="canvasTitle" hidden>
+      <div class="panel panel--flush">
+        <div class="canvas-toolbar">
+          <h2 id="canvasTitle" class="toolbar-title">Графика и анимация</h2>
+          <button type="button" class="btn" id="addBall">Добавить мяч</button>
+          <button type="button" class="btn btn-ghost" id="clearBalls">Очистить</button>
+          <button type="button" class="btn btn-ghost" id="togglePause" aria-pressed="false">Пауза</button>
+          <label class="field" for="ballSize">Размер
+            <input type="range" id="ballSize" min="5" max="40" value="16">
+            <output id="ballSizeOut" for="ballSize">16</output>
+          </label>
+          <label class="field">
+            <input type="checkbox" id="connectBalls">
+            Соединять линиями
+          </label>
+          <span class="stats" id="canvasStats">Мячей: 0 · FPS: —</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="scene" aria-label="Интерактивный холст с анимированными мячами"></canvas>
+          <p class="canvas-hint">Клик по холсту добавляет мяч в этой точке</p>
+        </div>
+      </div>
+      <p class="muted panel-note">
+        Анимация считается в <code>requestAnimationFrame()</code> с учётом времени кадра, поэтому скорость
+        не зависит от частоты обновления экрана. При переходе на другой раздел или в фоновую вкладку цикл
+        останавливается, чтобы не тратить ресурсы.
+      </p>
+    </section>
+
+    <section class="view" id="view-worker" data-view="worker" aria-labelledby="workerTitle" hidden>
+      <div class="panel">
+        <h2 id="workerTitle">Web Workers</h2>
+        <p>
+          Воркер считает количество простых чисел до <code>N</code> решетом Эратосфена в отдельном потоке.
+          Пока он работает, главный поток остаётся свободным: счётчик кадров ниже продолжает расти.
+        </p>
+
+        <form class="worker-form" id="workerForm" novalidate>
+          <label class="form-field" for="workerN">
+            <span>Предел N</span>
+            <input type="number" id="workerN" name="n" min="10" max="2000000000" step="1" value="1000000000" inputmode="numeric" required>
+          </label>
+          <button type="submit" class="btn" id="startWorker">Вычислить</button>
+          <button type="button" class="btn btn-ghost" id="stopWorker" disabled>Остановить</button>
+        </form>
+        <p class="hint">Допустимо целое число от 10 до 2 000 000 000. По умолчанию — 1 000 000 000 (около 3–5 секунд).</p>
+
+        <div class="progress" id="workerProgress" role="progressbar" aria-label="Вычисление выполняется" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+          <div class="progress-bar" id="workerProgressBar"></div>
+        </div>
+
+        <p class="result" id="workerResult" role="status" aria-live="polite">Воркер ещё не запускался.</p>
+        <p class="ui-alive">
+          Главный поток: <strong id="uiFrames">0</strong> кадров · прошло <strong id="workerElapsed">0,0 с</strong>
+        </p>
+      </div>
+      <p class="muted panel-note">
+        Воркер не имеет доступа к DOM и <code>window</code>. По завершении он отправляет результат через
+        <code>postMessage()</code>, а кнопка «Остановить» вызывает <code>worker.terminate()</code>.
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/canvas.js" defer></script>
+  <script src="js/worker-client.js" defer></script>
+</body>
+</html>

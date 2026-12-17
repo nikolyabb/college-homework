@@ -1,0 +1,14 @@
+{
+  "name": "cbr-soap-proxy",
+  "version": "1.0.0",
+  "description": "КТ: SOAP-клиент, SOAP-прокси и SOAP-сервер ЦБ РФ",
+  "type": "commonjs",
+  "main": "proxy.js",
+  "scripts": {
+    "start": "node proxy.js",
+    "client": "node client.js"
+  },
+  "dependencies": {
+    "soap": "^1.1.10"
+  }
+}

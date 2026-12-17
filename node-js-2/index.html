@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ЦБ РФ — курсы валют</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+      form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      button { cursor: pointer; }
+      pre { background: #f4f4f4; padding: 12px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Курсы валют ЦБ РФ</h1>
+
+    <button id="valutes">Курсы на сегодня</button>
+
+    <h2>Динамика валюты</h2>
+    <form id="valute">
+      <input name="code" value="R01010" placeholder="код (R01010)" required />
+      <input name="from" value="01.12.2026" placeholder="дата с" required />
+      <input name="to" value="05.12.2026" placeholder="дата по" required />
+      <button>Показать</button>
+    </form>
+
+    <pre id="output">—</pre>
+
+    <script>
+      // На GitHub Pages: index.html?api=https://<worker>.workers.dev
+      const API = new URLSearchParams(location.search).get('api') ?? '';
+      const output = document.getElementById('output');
+
+      async function call(path) {
+        output.textContent = 'Загрузка...';
+        try {
+          const response = await fetch(API + path);
+          const body = await response.json();
+          if (body.error) throw new Error(body.error);
+          output.textContent = JSON.stringify(body, null, 2);
+        } catch (error) {
+          output.textContent = `Ошибка: ${error.message}`;
+        }
+      }
+
+      document.getElementById('valutes').onclick = () => call('/api/valutes');
+      document.getElementById('valute').onsubmit = (event) => {
+        event.preventDefault();
+        const form = new FormData(event.target);
+        call(`/api/valute?code=${form.get('code')}&from=${form.get('from')}&to=${form.get('to')}`);
+      };
+    </script>
+  </body>
+</html>

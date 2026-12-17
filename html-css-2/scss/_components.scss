@@ -1,0 +1,353 @@
+@use "mixins" as *;
+
+// ---------- Шапка ----------
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding-block: 16px;
+    padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+    background: var(--header-bg);
+    color: #fff;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    line-height: 1.1;
+    text-decoration: none;
+
+    @include focus-ring;
+
+    strong {
+        font-size: 1.15rem;
+        letter-spacing: 0.01em;
+    }
+
+    span {
+        color: #93a4bd;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+}
+
+.site-nav {
+    justify-self: center;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 0.95rem;
+
+        @include focus-ring;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+}
+
+// ---------- Кнопки ----------
+.btn {
+    @include button;
+}
+
+.btn--ghost {
+    @include button(transparent, var(--brand));
+    border: 1px solid var(--brand);
+
+    &:hover {
+        background: rgb(11 107 203 / 8%);
+        color: var(--brand);
+    }
+}
+
+// ---------- Секции ----------
+.lead {
+    max-width: 60ch;
+    color: var(--ink-soft);
+}
+
+// Карточки услуг: article с картинкой получает внутренние отступы и тень
+.cards > article {
+    @include card;
+    overflow: hidden;
+    padding-bottom: 20px;
+
+    img {
+        width: 100%;
+        border-radius: 0;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    :is(h3, p) {
+        padding-inline: 20px;
+    }
+
+    h3 {
+        margin-top: 16px;
+    }
+
+    p {
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+    }
+}
+
+// Список характеристик: слева термин, справа значение
+dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 0;
+    margin-top: 1.5rem;
+
+    dt {
+        flex: 0 0 50%;
+        color: var(--ink-soft);
+    }
+
+    dd {
+        margin: 0;
+        flex: 1 1 50%;
+        font-weight: 600;
+        text-align: right;
+    }
+}
+
+// Нумерованные шаги процесса: раскладку задаёт .process, здесь только карточка и счётчик
+ol {
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+
+    > li {
+        @include card;
+        flex: 1 1 0;
+        padding: 20px;
+        counter-increment: step;
+
+        // Номер шага рисуем псевдоэлементом, чтобы нумерация не была частью текста
+        &::before {
+            content: counter(step);
+            display: grid;
+            width: 32px;
+            height: 32px;
+            margin-bottom: 12px;
+            border-radius: 50%;
+            background: var(--brand);
+            color: #fff;
+            font-weight: 700;
+            place-items: center;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+        }
+
+        p {
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+    }
+}
+
+blockquote {
+    margin-top: 2rem;
+    padding: 24px 28px;
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 1.1rem;
+
+    footer {
+        margin-top: 12px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+    }
+}
+
+table {
+    width: 100%;
+    margin-top: 2rem;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+
+    caption {
+        margin-bottom: 8px;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    :is(th, td) {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+    }
+
+    thead th {
+        background: #eef2f7;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    tbody tr:last-child :is(th, td) {
+        border-bottom: 0;
+    }
+
+    tbody th {
+        font-weight: 600;
+    }
+}
+
+// Карточки тарифов: рекомендуемая выделена рамкой
+.tariff-panels > article {
+    @include card;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+
+    ul {
+        margin-top: 12px;
+        padding-left: 20px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+    }
+
+    strong {
+        font-size: 1.6rem;
+    }
+
+    &:nth-child(2) {
+        border-color: var(--brand);
+        box-shadow: 0 16px 40px rgb(11 107 203 / 18%);
+    }
+}
+
+details {
+    @include card;
+    margin-top: 12px;
+    padding: 16px 20px;
+
+    summary {
+        font-weight: 600;
+        cursor: pointer;
+
+        @include focus-ring;
+    }
+
+    p {
+        margin-top: 8px;
+        color: var(--ink-soft);
+    }
+}
+
+// ---------- Форма ----------
+form {
+    p {
+        margin-top: 14px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    :is(input, textarea) {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: inherit;
+        font: inherit;
+
+        @include focus-ring;
+
+        &:focus {
+            border-color: var(--brand);
+        }
+    }
+
+    // Чекбокс не должен растягиваться на всю ширину, как текстовые поля
+    input[type="checkbox"] {
+        width: auto;
+        accent-color: var(--brand);
+    }
+
+    // Подпись рядом с чекбоксом — обычный текст, а не заголовок поля
+    input[type="checkbox"] + label {
+        display: inline;
+        font-weight: 400;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+    }
+
+    button {
+        @include button;
+
+        margin-top: 18px;
+    }
+}
+
+address {
+    font-style: normal;
+
+    a {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    p {
+        margin-top: 10px;
+    }
+}
+
+// ---------- Подвал ----------
+.site-footer {
+    nav ul {
+        display: flex;
+        gap: 20px;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        color: #cbd5e1;
+        text-decoration: none;
+
+        @include focus-ring;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+
+    p {
+        font-size: 0.9rem;
+    }
+}

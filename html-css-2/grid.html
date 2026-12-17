@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid и Flexbox — демо к заданию</title>
+    <link rel="stylesheet" href="css/grid-demo.css">
+</head>
+<body>
+
+    <h1>Grid и Flexbox</h1>
+    <p class="note">Четыре раскладки, которые используются и на основном сайте: именованные области,
+        автоподбор колонок, flex-строка и вложенная сетка. Тяни окно — колонки пересчитываются без медиазапросов.</p>
+
+    <section class="demo">
+        <h2>1. Именованные области</h2>
+        <div class="areas">
+            <header class="areas__head">header</header>
+            <aside class="areas__side">aside</aside>
+            <main class="areas__main">main</main>
+            <div class="areas__aside">aside</div>
+            <footer class="areas__foot">footer</footer>
+        </div>
+    </section>
+
+    <section class="demo">
+        <h2>2. auto-fit + minmax</h2>
+        <div class="auto">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div>4</div>
+            <div>5</div>
+            <div>6</div>
+        </div>
+    </section>
+
+    <section class="demo">
+        <h2>3. Flexbox: строка с распоркой</h2>
+        <div class="bar">
+            <span class="logo">NetUp</span>
+            <span class="tag">офис на Арбате</span>
+            <span class="spacer"></span>
+            <button type="button">Аудит</button>
+        </div>
+    </section>
+
+    <section class="demo">
+        <h2>4. Вложенная сетка</h2>
+        <div class="nested">
+            <article>
+                <h3>Портов в сети</h3>
+                <span class="value">148</span>
+                <p>медь 6A и оптика</p>
+            </article>
+            <article>
+                <h3>Простой за месяц</h3>
+                <span class="value">0 ч</span>
+                <p>после модернизации</p>
+            </article>
+            <article>
+                <h3>Гарантия на СКС</h3>
+                <span class="value">25 лет</span>
+                <p>по системе производителя</p>
+            </article>
+        </div>
+    </section>
+
+    <p class="note"><a href="index.html">← вернуться на сайт</a></p>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- charset объявлен первым: браузер не перечитывает документ при обнаружении кодировки -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetUp Solutions — инженерные сети для офиса</title>
+    <meta name="description" content="Проектируем и монтируем СКС, серверные комнаты и активное оборудование для офисов в историческом центре Москвы.">
+    <meta name="theme-color" content="#0f1b2d">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Ссылка для клавиатуры и скринридера: позволяет сразу перейти к контенту, минуя меню -->
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <!--
+        header — шапка сайта: логотип и основная навигация.
+        Это не <div class="header">: тег говорит и браузеру, и скринридеру, что это баннер страницы.
+    -->
+    <header class="site-header" id="top">
+        <a class="brand" href="index.html">
+            <strong>NetUp Solutions</strong>
+            <span>сетевые решения</span>
+        </a>
+
+        <!-- nav — блок навигации. Список ссылок, а не набор <div><a>: это оглавление страницы -->
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle__bars" aria-hidden="true"></span>
+            <span class="visually-hidden">Открыть меню</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+            <ul>
+                <li><a href="#problem">Проблема</a></li>
+                <li><a href="#solutions">Решения</a></li>
+                <li><a href="#process">Как мы работаем</a></li>
+                <li><a href="#cases">Кейсы</a></li>
+                <li><a href="#tariffs">Тарифы</a></li>
+                <li><a href="#faq">Вопросы</a></li>
+            </ul>
+        </nav>
+
+        <a class="btn" href="#contacts">Обсудить проект</a>
+    </header>
+
+    <!-- main — уникальное содержимое именно этой страницы. На странице он должен быть один -->
+    <main id="main">
+
+        <!--
+            section — тематически цельный блок с заголовком.
+            aria-labelledby связывает блок с его <h1>, чтобы скринридер объявлял «регион: Инфраструктура будущего».
+        -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__text">
+                <h1 id="hero-title">Инфраструктура будущего для офиса на Арбате</h1>
+                <p>Превращаем старые коммуникации в инженерную основу для бизнеса: медь категории 6A, оптика до рабочих мест, серверная комната под ключ.</p>
+                <p class="hero__actions">
+                    <a class="btn" href="#contacts">Заказать аудит</a>
+                    <a class="btn btn--ghost" href="#solutions">Смотреть решения</a>
+                </p>
+            </div>
+
+            <!-- figure + figcaption — изображение и его подпись как единая смысловая единица -->
+            <figure>
+                <img src="https://nikolyabb.github.io/college-homework/html/static/server_rack.png" alt="Серверная стойка с коммутаторами и патч-панелями" width="2816" height="1536" loading="eager" decoding="async">
+                <figcaption>Серверная комната после модернизации: 42U, две независимые линии питания.</figcaption>
+            </figure>
+        </section>
+
+        <section id="problem" aria-labelledby="problem-title">
+            <h2 id="problem-title">Вызов времени</h2>
+
+            <!-- article — самостоятельная единица контента, которую можно вырвать из страницы без потери смысла -->
+            <article>
+                <h3>Проводка времён 10Base-T</h3>
+                <p>Офис в историческом центре — это престиж. Но кабель, проложенный в 90-х, не держит гигабит: витая пара раздавлена стяжками, коммутаторы прожжены, розетки скручены изолентой.</p>
+                <p>Новые серверы с 10-гигабитными картами задыхаются в такой сети. Мы начинаем с диагностики и заканчиваем паспортом линии — по каждому порту.</p>
+            </article>
+
+            <figure>
+                <img src="https://nikolyabb.github.io/college-homework/html/static/old_wiring.png" alt="Старая кабельная разводка: спутанные провода и открытый распределительный щит" width="2816" height="1536" loading="lazy" decoding="async">
+                <figcaption>Типичная точка входа: медь, которую проще заменить, чем спасать.</figcaption>
+            </figure>
+
+            <!-- dl — список «термин — определение». Честнее, чем таблица из двух колонок -->
+            <dl>
+                <dt>Потерь пакетов</dt>
+                <dd>до 12% на пиковых нагрузках</dd>
+                <dt>Скорость внутри офиса</dt>
+                <dd>90 Мбит/с вместо 10 Гбит/с</dd>
+                <dt>Простой из-за сети</dt>
+                <dd>4 часа в месяц</dd>
+            </dl>
+        </section>
+
+        <section id="solutions" aria-labelledby="solutions-title">
+            <h2 id="solutions-title">Безграничный выбор оборудования</h2>
+
+            <div class="cards">
+            <!-- Каждая карточка — article: самостоятельное предложение со своим заголовком -->
+            <article>
+                <img src="https://nikolyabb.github.io/college-homework/html/static/cables.png" alt="Аккуратно уложенные кабели в кабель-канале" width="2816" height="1536" loading="lazy" decoding="async">
+                <h3>Структурированные сети</h3>
+                <p>Медь категории 6A и оптоволокно до рабочих мест. Каждая линия тестируется и получает паспорт с результатами измерений.</p>
+            </article>
+
+            <article>
+                <img src="https://nikolyabb.github.io/college-homework/html/static/server_rack.png" alt="Серверная стойка с оборудованием" width="2816" height="1536" loading="lazy" decoding="async">
+                <h3>Серверные комнаты</h3>
+                <p>Проектирование и монтаж стоек с нуля: климат, бесперебойное питание, маркировка и схема на стене.</p>
+            </article>
+
+            <article>
+                <img src="https://nikolyabb.github.io/college-homework/html/static/switch.png" alt="Коммутатор с подключёнными патч-кордами" width="2816" height="1536" loading="lazy" decoding="async">
+                <h3>Активное оборудование</h3>
+                <p>Коммутаторы и маршрутизаторы с запасом по портам и PoE. Настраиваем VLAN, резервирование и мониторинг.</p>
+            </article>
+            </div>
+        </section>
+
+        <!-- ol — нумерованный список: порядок шагов важен, поэтому нумерация смысловая, а не декоративная -->
+        <section id="process" aria-labelledby="process-title">
+            <h2 id="process-title">Как мы работаем</h2>
+            <ol class="process">
+                <li>
+                    <h3>Аудит</h3>
+                    <p>Снимаем схему существующей сети, находим узкие места и считаем, что дешевле: ремонт или замена.</p>
+                </li>
+                <li>
+                    <h3>Проект</h3>
+                    <p>План трасс, спецификация оборудования, схема адресации. Согласуем до закупки.</p>
+                </li>
+                <li>
+                    <h3>Монтаж</h3>
+                    <p>Работаем по ночам и выходным, чтобы офис не останавливался. Каждый кабель маркируется с двух сторон.</p>
+                </li>
+                <li>
+                    <h3>Приёмка</h3>
+                    <p>Тесты линий, паспорт сети, обучение администратора. Гарантия на СКС — 25 лет.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="cases" aria-labelledby="cases-title">
+            <h2 id="cases-title">Кейсы</h2>
+
+            <!-- blockquote + cite — цитата клиента с указанием источника -->
+            <blockquote cite="#cases">
+                <p>Переезд на новую сеть занял две ночи. Утром сотрудники просто включили ноутбуки — и всё работало.</p>
+                <footer>— <cite>ИТ-директор ООО «ЛифтМиАп»</cite></footer>
+            </blockquote>
+
+            <!--
+                table — табличные данные: три объекта и их параметры.
+                caption и scope делают таблицу читаемой для скринридера.
+            -->
+            <div class="table-scroll">
+            <table>
+                <caption>Реализованные объекты</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Объект</th>
+                        <th scope="col">Портов</th>
+                        <th scope="col">Срок</th>
+                        <th scope="col">Результат</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Офис на Арбате</th>
+                        <td>148</td>
+                        <td>6 недель</td>
+                        <td>10G до каждого этажа</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Склад в Химках</th>
+                        <td>62</td>
+                        <td>3 недели</td>
+                        <td>Wi-Fi без мёртвых зон</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Шоурум на Патриарших</th>
+                        <td>24</td>
+                        <td>10 дней</td>
+                        <td>Скрытая проводка, ноль пыли</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section id="tariffs" aria-labelledby="tariffs-title">
+            <h2 id="tariffs-title">Тарифы</h2>
+            <p>Стоимость зависит от количества портов и состояния существующих трасс. Ниже — ориентиры для офиса до 150 рабочих мест.</p>
+
+            <div class="tariff-tabs" role="tablist" aria-label="Тарифы">
+                <button class="tariff-tab" role="tab" type="button"
+                        id="tab-audit" aria-controls="panel-audit" aria-selected="true">Аудит</button>
+                <button class="tariff-tab" role="tab" type="button"
+                        id="tab-upgrade" aria-controls="panel-upgrade" aria-selected="false" tabindex="-1">Модернизация</button>
+                <button class="tariff-tab" role="tab" type="button"
+                        id="tab-turnkey" aria-controls="panel-turnkey" aria-selected="false" tabindex="-1">Под ключ</button>
+            </div>
+
+            <div class="tariff-panels">
+                <article role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" tabindex="0">
+                    <h3>Аудит</h3>
+                    <p><strong>от 45 000 ₽</strong></p>
+                    <ul>
+                        <li>Схема существующей сети</li>
+                        <li>Отчёт по узким местам</li>
+                        <li>Смета на модернизацию</li>
+                    </ul>
+                </article>
+
+                <article role="tabpanel" id="panel-upgrade" aria-labelledby="tab-upgrade" tabindex="0" hidden>
+                    <h3>Модернизация</h3>
+                    <p><strong>от 320 000 ₽</strong></p>
+                    <ul>
+                        <li>Замена меди и патч-панелей</li>
+                        <li>Маркировка и паспорт линий</li>
+                        <li>Тесты каждой линии</li>
+                    </ul>
+                </article>
+
+                <article role="tabpanel" id="panel-turnkey" aria-labelledby="tab-turnkey" tabindex="0" hidden>
+                    <h3>Под ключ</h3>
+                    <p><strong>от 890 000 ₽</strong></p>
+                    <ul>
+                        <li>СКС, серверная, активное оборудование</li>
+                        <li>Резервирование питания и каналов</li>
+                        <li>Поддержка 12 месяцев</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Частые вопросы</h2>
+
+            <!--
+                details/summary — раскрывающийся блок средствами HTML, без JavaScript.
+                Первый пункт открыт атрибутом open.
+            -->
+            <details open>
+                <summary>Работаете ли вы в действующем офисе?</summary>
+                <p>Да. Монтаж идёт поэтапно, по зонам, в нерабочие часы. Сотрудники продолжают работать на временных линиях.</p>
+            </details>
+
+            <details>
+                <summary>Сколько занимает замена сети в офисе на 100 человек?</summary>
+                <p>Обычно 4–6 недель: неделя на аудит и проект, остальное — монтаж и приёмка. Точный срок зависит от доступа к трассам.</p>
+            </details>
+
+            <details>
+                <summary>Что входит в паспорт сети?</summary>
+                <p>Схема трасс, таблица портов, результаты тестов каждой линии, спецификация оборудования и гарантийные обязательства.</p>
+            </details>
+
+            <details>
+                <summary>Даёте ли гарантию на работы?</summary>
+                <p>На СКС — 25 лет по системе производителя, на монтаж — 3 года, на активное оборудование действует гарантия поставщика.</p>
+            </details>
+        </section>
+
+        <section id="contacts" aria-labelledby="contacts-title">
+            <h2 id="contacts-title">Обсудить проект</h2>
+            <p>Опишите задачу — вернёмся с планом аудита в течение рабочего дня.</p>
+
+            <div class="contacts">
+            <!-- form — форма обратной связи. Каждое поле связано с label через id/for -->
+            <form id="request-form" action="#" method="post">
+                <p>
+                    <label for="name">Имя</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                </p>
+                <p>
+                    <label for="email">E-mail</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </p>
+                <p>
+                    <label for="phone">Телефон</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+                </p>
+                <p>
+                    <label for="message">Задача</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
+                </p>
+                <p>
+                    <input id="consent" name="consent" type="checkbox" required>
+                    <label for="consent">Согласен на обработку персональных данных</label>
+                </p>
+                <button type="submit">Отправить заявку</button>
+            </form>
+
+            <!-- address — контактные данные организации; здесь же телефон и почта как ссылки -->
+            <address>
+                <p>Москва, ул. Арбат, 24</p>
+                <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                <p><a href="mailto:hello@netup.example">hello@netup.example</a></p>
+                <p>Пн–Пт, 09:00–19:00</p>
+            </address>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer — подвал: вторичная навигация и копирайт. Контакты вынесены в main, чтобы не дублировать address -->
+    <footer class="site-footer">
+        <nav aria-label="Навигация в подвале">
+            <ul>
+                <li><a href="#solutions">Решения</a></li>
+                <li><a href="#tariffs">Тарифы</a></li>
+                <li><a href="#faq">Вопросы</a></li>
+                <li><a href="grid.html">Grid-демо</a></li>
+                <li><a href="transforms.html">3D-демо</a></li>
+            </ul>
+        </nav>
+        <p>© 2026 NetUp Solutions. Все права защищены.</p>
+    </footer>
+
+    <!-- Модальное окно подтверждения: открывается скриптом после отправки формы -->
+    <dialog class="thanks" id="thanks" aria-labelledby="thanks-title">
+        <h2 id="thanks-title">Заявка принята</h2>
+        <p></p>
+        <form method="dialog">
+            <button type="submit" class="btn">Хорошо</button>
+        </form>
+    </dialog>
+
+    <a class="to-top" href="#top" hidden aria-label="Наверх">↑</a>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

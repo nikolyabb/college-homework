@@ -1,0 +1,45 @@
+// 3D-эффекты основного сайта. Демонстрация приёмов — в transforms.html.
+.cards {
+    // Перспектива задаётся родителю: дети «поворачиваются» в общем пространстве
+    perspective: 1000px;
+}
+
+.cards > article {
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+    &:hover {
+        transform: rotateX(4deg) rotateY(-6deg) translateY(-6px) scale(1.02);
+        box-shadow: 0 18px 40px rgb(18 22 31 / 16%);
+    }
+
+    // Картинка выдвигается вперёд по оси Z — внутри карточки появляется глубина
+    img {
+        transition: transform 0.35s ease;
+    }
+
+    &:hover img {
+        transform: translateZ(24px) scale(1.03);
+    }
+}
+
+// Кнопка «нажимается» по оси Z, а не просто меняет цвет
+.btn:active,
+button:active {
+    transform: translateZ(-6px) scale(0.98);
+}
+
+// Тот, кому анимация мешает, получает статичную версию
+@media (prefers-reduced-motion: reduce) {
+    .cards > article,
+    .cards > article img,
+    .btn,
+    button {
+        transition: none;
+
+        &:hover,
+        &:active {
+            transform: none;
+        }
+    }
+}

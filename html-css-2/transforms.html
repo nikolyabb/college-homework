@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D-трансформации — демо к заданию</title>
+    <link rel="stylesheet" href="css/transforms-demo.css">
+</head>
+<body>
+
+    <h1>3D-трансформации</h1>
+    <p class="note">Наведи курсор на каждый объект. Все эффекты — чистый CSS: <code>perspective</code>,
+        <code>transform-style: preserve-3d</code>, <code>rotate3d</code>, <code>translateZ</code>,
+        <code>backface-visibility</code>. Те же приёмы используются на карточках основного сайта.</p>
+
+    <section class="demo">
+        <h2>1. Куб из шести граней</h2>
+        <div class="scene">
+            <div class="cube">
+                <div class="face front">front</div>
+                <div class="face back">back</div>
+                <div class="face right">right</div>
+                <div class="face left">left</div>
+                <div class="face top">top</div>
+                <div class="face bottom">bottom</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo">
+        <h2>2. Переворот карточки</h2>
+        <div class="flip">
+            <div class="flip__inner">
+                <div class="flip__side flip__front">Наведи, чтобы увидеть оборот</div>
+                <div class="flip__side flip__back">Гарантия на СКС — 25 лет</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo">
+        <h2>3. Слои по оси Z</h2>
+        <div class="layers">
+            <span class="layer-label">translateZ(60px)</span>
+        </div>
+    </section>
+
+    <section class="demo">
+        <h2>4. rotate3d по произвольной оси</h2>
+        <div class="rotate3d">rotate3d</div>
+    </section>
+
+    <p class="note"><a href="index.html">← вернуться на сайт</a></p>
+
+</body>
+</html>

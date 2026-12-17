@@ -1,0 +1,18 @@
+// Токены оформления: значения заданы один раз и переиспользуются.
+:root {
+    --ink: #12161f;
+    --ink-soft: #4b5563;
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --line: #dfe3e9;
+    --brand: #0b6bcb;
+    --brand-dark: #084d93;
+    --accent: #14b8a6;
+    --header-bg: #0f1b2d;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 10px 30px rgb(18 22 31 / 8%);
+    --gutter: clamp(16px, 4vw, 32px);
+    --container: 1120px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

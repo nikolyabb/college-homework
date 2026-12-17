@@ -1,0 +1,40 @@
+// Переиспользуемые куски правил.
+// Медиазапрос по принципу «до этой ширины»: правила читаются сверху вниз, как макет.
+@mixin below($width) {
+    @media (max-width: $width) {
+        @content;
+    }
+}
+
+@mixin focus-ring {
+    &:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+    }
+}
+
+@mixin card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+@mixin button($bg: var(--brand), $fg: #fff) {    display: inline-block;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: $bg;
+    color: $fg;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    @include focus-ring;
+
+    &:hover {
+        background: var(--brand-dark);
+    }
+}

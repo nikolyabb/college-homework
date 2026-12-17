@@ -1,0 +1,84 @@
+// Анимации: появление блоков, пульсация акцента, плавное раскрытие.
+// Все движения отключаются при prefers-reduced-motion в конце файла.
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes soft-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgb(20 184 166 / 55%);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgb(20 184 166 / 0%);
+    }
+}
+
+// Первый экран: заголовок, текст и кнопки появляются по очереди
+.hero__text > * {
+    animation: fade-up 0.6s ease both;
+
+    &:nth-child(2) {
+        animation-delay: 0.08s;
+    }
+
+    &:nth-child(3) {
+        animation-delay: 0.16s;
+    }
+}
+
+.hero figure {
+    animation: fade-up 0.7s ease 0.2s both;
+}
+
+// Появление секций при прокрутке: класс .reveal ставит скрипт,
+// .is-visible добавляет IntersectionObserver.
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// Акцентная кнопка в шапке «дышит», привлекая внимание к целевому действию
+.site-header .btn {
+    animation: soft-pulse 2.8s ease-in-out infinite;
+}
+
+// Ссылка «наверх» появляется с того же перехода, что и секции
+.to-top {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

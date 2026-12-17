@@ -1,0 +1,70 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    // шапка фиксированная — якоря не должны прятаться под ней
+    scroll-padding-top: 88px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+// :is() — один набор правил на все заголовки, вес селектора берётся по самому тяжёлому
+:is(h1, h2, h3) {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+// :where() — нулевая специфичность, чтобы эти отступы легко переопределялись компонентами
+:where(h2) {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+:where(h3) {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+p + p {
+    margin-top: 0.75rem;
+}
+
+a {
+    color: var(--brand);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+        color: var(--brand-dark);
+    }
+}
+
+// Подпись под картинкой — мелкая и приглушённая, но связана с figure
+figcaption {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}

@@ -1,0 +1,122 @@
+// Адаптив: все правила под разные экраны собраны в одном файле,
+// чтобы при правке компонентов не искать медиазапросы по пяти партиалам.
+@use "mixins" as *;
+
+// Планшет: четыре колонки в две
+@include below(1024px) {
+    .cards,
+    .process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        gap: 32px;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+    }
+}
+
+// Узкий планшет: первый экран и контакты в одну колонку,
+// навигация уезжает под логотип
+@include below(860px) {
+    .hero,
+    .contacts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-header {
+        grid-template-columns: 1fr auto;
+    }
+
+    // Кнопка меню появляется только там, где навигация не влезает в строку
+    .nav-toggle {
+        display: block;
+    }
+
+    .site-nav {
+        display: none;
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .site-nav.is-open {
+        display: block;
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+    }
+
+    main > section {
+        padding-block: 56px;
+    }
+}
+
+// Телефон: одна колонка, таблица прокручивается по горизонтали
+@include below(640px) {
+    body {
+        font-size: 16px;
+    }
+
+    .cards,
+    .process {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :where(h2) {
+        font-size: 1.55rem;
+    }
+
+    main > section {
+        padding-block: 44px;
+    }
+
+    .table-scroll {
+        overflow-x: auto;
+        margin-top: 1.5rem;
+        padding-bottom: 4px;
+    }
+
+    table {
+        min-width: 560px;
+        margin-top: 0;
+    }
+
+    blockquote {
+        padding: 18px 20px;
+        font-size: 1rem;
+    }
+
+    // Подвал: колонки одна под другой
+    .site-footer nav ul {
+        flex-wrap: wrap;
+    }
+
+    .site-header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    // Кнопка в шапке больше не делит строку с логотипом: вдвоём они не влезают в 320px
+    .site-header .btn {
+        justify-self: start;
+    }
+
+    .site-nav {
+        grid-column: auto;
+    }
+
+    // Поля формы на всю ширину: палец попадает без прицеливания
+    form :is(input, textarea) {
+        font-size: 16px; // меньше 16px Safari зумит страницу при фокусе
+    }
+}
+
+@include below(400px) {
+    :root {
+        --gutter: 14px;
+        --radius: 10px;
+    }
+}

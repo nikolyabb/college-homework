@@ -1,0 +1,79 @@
+// Каркас страницы: ширина контента, ритм секций, первые экраны.
+// Контент центрируется отступами, а не обёрткой: фон секции остаётся во всю ширину.
+main > section {
+    padding-block: 72px;
+    padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+
+    // Чередование фона даёт визуальное разделение блоков без лишних обёрток
+    &:nth-of-type(even) {
+        background: var(--surface);
+        border-block: 1px solid var(--line);
+    }
+}
+
+// Раскладка на Grid: minmax(0, …) не даёт колонкам распирать контейнер длинным словом
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 56px);
+    align-items: center;
+
+    h1 {
+        font-size: clamp(2rem, 4.5vw, 3.4rem);
+    }
+
+    p {
+        margin-top: 1rem;
+        color: var(--ink-soft);
+        font-size: 1.1rem;
+    }
+}
+
+// Действия на первом экране: ссылки-кнопки в ряд
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 2rem;
+}
+
+// Тарифы — один активный тариф за раз: кнопки-табы и панель под ними
+.tariff-panels {
+    margin-top: 16px;
+}
+
+// Форма слева, контакты справа — пропорция 3:2
+.contacts {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: clamp(24px, 5vw, 56px);
+    align-items: start;
+    margin-top: 1.5rem;
+}
+
+// Подвал: навигация слева, копирайт справа
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px 32px;
+    align-items: center;
+    padding-block: 32px;
+    padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+    background: var(--header-bg);
+    color: #cbd5e1;
+}
+
+// Процесс: четыре шага одной строкой, номер шага — часть сетки карточки
+.process {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 2rem;
+}

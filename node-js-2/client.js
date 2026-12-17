@@ -1,6 +1,3 @@
-// SOAP-клиент (пользователь).
-// Запуск: node client.js valutes
-//         node client.js valute <код> <дата с> <дата по>
 const soap = require('soap');
 
 const PROXY = process.env.PROXY || 'http://localhost:8000/wsdl';

@@ -27,8 +27,7 @@
     <pre id="output">—</pre>
 
     <script>
-      // На GitHub Pages: index.html?api=https://<worker>.workers.dev
-      const API = new URLSearchParams(location.search).get('api') ?? '';
+      const API = new URLSearchParams(location.search).get('api') ?? 'https://college.birukov.cc';
       const output = document.getElementById('output');
 
       async function call(path) {

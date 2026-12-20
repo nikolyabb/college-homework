@@ -38,16 +38,14 @@ set_exception_handler('exception_handler');
 */
 /*
     Настройки подключения к БД.
-    Для удалённой MariaDB (192.168.200.128) укажите
-    HOST = '192.168.200.128', USER = 'ds_admin' и пароль.
-    Пароль не храните в git.
+    Переопределяются переменными окружения ESHOP_DB_*.
 */
-const DB = [
-    'HOST' => 'localhost',
-    'USER' => 'root',
-    'PASS' => '',
-    'NAME' => 'eshop',
-];
+define('DB', [
+    'HOST' => getenv('ESHOP_DB_HOST') ?: 'localhost',
+    'USER' => getenv('ESHOP_DB_USER') ?: 'root',
+    'PASS' => getenv('ESHOP_DB_PASS') ?: '',
+    'NAME' => getenv('ESHOP_DB_NAME') ?: 'eshop',
+]);
 
 Eshop::init(DB);
 Basket::init();

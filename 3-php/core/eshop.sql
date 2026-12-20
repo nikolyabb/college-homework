@@ -1,11 +1,7 @@
--- eshop — учебный интернет-магазин
--- Импорт:
---   mysql -u root -p < core/eshop.sql
---   или phpMyAdmin: Импорт -> выбрать файл -> Вперёд
+-- eshop;
+-- Импорт: mysql -u root -p < core/eshop.sql
+-- или phpMyAdmin: Импорт -> выбрать файл.
 -- ВНИМАНИЕ: скрипт удаляет и заново создаёт базу eshop.
--- Если база уже создана и в ней есть данные, сначала сделайте резервную копию.
--- Если импорт идёт от ds_admin без глобального CREATE, удалите DROP/CREATE DATABASE
--- и оставьте только USE eshop;
 
 DROP DATABASE IF EXISTS eshop;
 CREATE DATABASE eshop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -158,11 +154,11 @@ END$$
 
 DELIMITER ;
 
--- admin / admin123 — смените пароль после первого входа
+-- admin / admin123 - смените пароль после первого входа
 INSERT INTO admins (login, password, email) VALUES
 ('admin',
  '$2y$10$Nz/xgsCZDpVWpuZ0pRtMZ.DMk6uutnuAeqEraTIazelF42RX08nAW',
- 'admin@example.com');
+ 'admin@email.info');
 
 INSERT INTO catalog (title, author, price, pubyear) VALUES
 ('Мастер и Маргарита',       'Михаил Булгаков',    650.00, 2020),

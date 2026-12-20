@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-root}
+      MARIADB_DATABASE: eshop
+      MARIADB_USER: eshop
+      MARIADB_PASSWORD: ${ESHOP_DB_PASS:-eshop}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./core/eshop.sql:/docker-entrypoint-initdb.d/10-eshop.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb -u root -p$$MARIADB_ROOT_PASSWORD -e 'SELECT 1 FROM eshop.catalog LIMIT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ESHOP_DB_HOST: db
+      ESHOP_DB_USER: eshop
+      ESHOP_DB_PASS: ${ESHOP_DB_PASS:-eshop}
+      ESHOP_DB_NAME: eshop
+    ports:
+      - "8080:80"
+
+volumes:
+  db_data:

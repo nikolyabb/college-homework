@@ -1,5 +1,8 @@
 <?php
 class Eshop{
+    /*
+        Здесь происходит всё самое интересное
+    */
     private static ?PDO $db = null;
 
     public static function init(array $config): void{

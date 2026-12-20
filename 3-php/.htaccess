@@ -5,5 +5,5 @@ RewriteBase /
 RewriteRule ^index\.php$ - [L]
 RewriteRule ^css/ - [L]
 
-# Все остальные запросы — через index.php
+# Все остальные запросы - через index.php
 RewriteRule ^ index.php [L]

@@ -1,0 +1,7 @@
+.env
+docker-compose.yml
+Dockerfile
+PLAN.md
+TASK.md
+core/eshop.sql
+app/admin/error.log
